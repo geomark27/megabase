@@ -1,0 +1,8 @@
+# Go
+.env
+vendor
+
+# Compressed files
+*.zip
+*.rar
+*.log

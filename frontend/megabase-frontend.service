@@ -1,0 +1,37 @@
+[Unit]
+Description=MegaBase Next.js Frontend
+Documentation=https://github.com/geomark27/megabase-next
+After=network.target megabase-api.service
+Wants=megabase-api.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/megabase/frontend
+ExecStart=/opt/megabase/frontend/start-frontend.sh
+Restart=always
+RestartSec=10
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+# Variables de entorno básicas
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=megabase-frontend
+
+# Security settings reducidas para compatibilidad
+NoNewPrivileges=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/megabase/frontend
+
+# Limits
+LimitNOFILE=65536
+LimitNPROC=32768
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ========================================
+   TEMA CLARO (Light Mode) - OPTIMIZADO
+   ======================================== */
+:root {
+  --radius: 0.625rem;
+  
+  /* Colores principales - Limpios y profesionales */
+  --background: #ffffff;                          /* Blanco puro para máximo contraste */
+  --foreground: #0a0a0a;                         /* Negro suave para legibilidad */
+  
+  /* Tarjetas - Contraste sutil pero visible */
+  --card: #ffffff;                               /* Blanco para tarjetas */
+  --card-foreground: #0a0a0a;                   /* Negro para texto en tarjetas */
+  
+  /* Popover */
+  --popover: #ffffff;                            /* Blanco consistente */
+  --popover-foreground: #0a0a0a;                /* Negro consistente */
+  
+  /* Primario - Azul profesional y accesible */
+  --primary: #2563eb;                           /* Blue-600 - profesional y visible */
+  --primary-foreground: #ffffff;                /* Blanco sobre primario */
+  
+  /* Secundario - Gris neutro y versátil */
+  --secondary: #f1f5f9;                         /* Slate-100 - gris muy claro */
+  --secondary-foreground: #1c2c52;              /* Slate-900 - contraste perfecto */
+  
+  /* Silenciado - Tonos intermedios balanceados */
+  --muted: #f8fafc;                             /* Slate-50 - casi blanco */
+  --muted-foreground: #64748b;                  /* Slate-500 - gris medio legible */
+  
+  /* Acento - Para elementos interactivos */
+  --accent: #f1f5f9;                            /* Slate-100 - consistente con secondary */
+  --accent-foreground: #1c2c52;                 /* Slate-900 - texto oscuro */
+  
+  /* Destructivo - Rojo accesible y claro */
+  --destructive: #dc2626;                       /* Red-600 - visible pero no agresivo */
+  --destructive-foreground: #ffffff;            /* Blanco sobre rojo */
+  
+  /* Bordes e inputs - Sutiles pero definidos */
+  --border: #e2e8f0;                            /* Slate-200 - bordes suaves */
+  --input: #e2e8f0;                             /* Slate-200 - consistente */
+  --ring: #2563eb;                              /* Blue-600 - coincide con primary */
+  
+  /* Charts - Paleta profesional y distinguible */
+  --chart-1: #3b82f6;                           /* Blue-500 */
+  --chart-2: #10b981;                           /* Emerald-500 */
+  --chart-3: #f59e0b;                           /* Amber-500 */
+  --chart-4: #ef4444;                           /* Red-500 */
+  --chart-5: #8b5cf6;                           /* Violet-500 */
+  
+  /* Sidebar - Integrado harmoniosamente */
+  --sidebar: #ffffff;                           /* Blanco consistente */
+  --sidebar-foreground: #0a0a0a;               /* Negro consistente */
+  --sidebar-primary: #2563eb;                  /* Blue-600 consistente */
+  --sidebar-primary-foreground: #ffffff;       /* Blanco consistente */
+  --sidebar-accent: #f1f5f9;                   /* Slate-100 consistente */
+  --sidebar-accent-foreground: #1c2c52;        /* Slate-900 consistente */
+  --sidebar-border: #e2e8f0;                   /* Slate-200 consistente */
+  --sidebar-ring: #2563eb;                     /* Blue-600 consistente */
+}
+
+/* ========================================
+   TEMA OSCURO (Dark Mode) - BALANCEADO
+   ======================================== */
+.dark {
+  /* Colores principales - Oscuros pero legibles */
+  --background: #010c3d;                        /* Slate-950 - muy oscuro pero no negro puro */
+  --foreground: #f8fafc;                        /* Slate-50 - blanco suave */
+  
+  /* Tarjetas - Contraste sutil en modo oscuro */
+  --card: #1c2c52;                              /* Slate-900 - más claro que background */
+  --card-foreground: #f8fafc;                  /* Slate-50 - consistente */
+  
+  /* Popover */
+  --popover: #1c2c52;                           /* Slate-900 - consistente con cards */
+  --popover-foreground: #f8fafc;               /* Slate-50 - consistente */
+  
+  /* Primario - Azul más claro para modo oscuro */
+  --primary: #3b82f6;                           /* Blue-500 - más brillante en oscuro */
+  --primary-foreground: #f8fafc;               /* Slate-50 - texto claro */
+  
+  /* Secundario - Gris oscuro balanceado */
+  --secondary: #1e293b;                         /* Slate-800 - gris oscuro */
+  --secondary-foreground: #f8fafc;             /* Slate-50 - texto claro */
+  
+  /* Silenciado - Tonos medios para modo oscuro */
+  --muted: #1e293b;                             /* Slate-800 - consistente */
+  --muted-foreground: #94a3b8;                 /* Slate-400 - gris medio visible */
+  
+  /* Acento - Para hover states en modo oscuro */
+  --accent: #1e293b;                            /* Slate-800 - consistente */
+  --accent-foreground: #f8fafc;                /* Slate-50 - texto claro */
+  
+  /* Destructivo - Rojo apropiado para modo oscuro */
+  --destructive: #ef4444;                       /* Red-500 - más brillante en oscuro */
+  --destructive-foreground: #f8fafc;           /* Slate-50 - texto claro */
+  
+  /* Bordes e inputs - Visibles pero no intrusivos */
+  --border: #334155;                            /* Slate-700 - bordes visibles */
+  --input: #1e293b;                             /* Slate-800 - inputs diferenciados */
+  --ring: #3b82f6;                              /* Blue-500 - consistente con primary */
+  
+  /* Charts - Colores vibrantes para modo oscuro */
+  --chart-1: #60a5fa;                           /* Blue-400 - más claro para oscuro */
+  --chart-2: #34d399;                           /* Emerald-400 */
+  --chart-3: #fbbf24;                           /* Amber-400 */
+  --chart-4: #f87171;                           /* Red-400 */
+  --chart-5: #a78bfa;                           /* Violet-400 */
+  
+  /* Sidebar - Diferenciado pero armonioso */
+  --sidebar: #1c2c52;                           /* Slate-900 - igual que cards */
+  --sidebar-foreground: #f8fafc;               /* Slate-50 - consistente */
+  --sidebar-primary: #3b82f6;                  /* Blue-500 - consistente */
+  --sidebar-primary-foreground: #f8fafc;       /* Slate-50 - consistente */
+  --sidebar-accent: #1e293b;                   /* Slate-800 - consistente */
+  --sidebar-accent-foreground: #f8fafc;        /* Slate-50 - consistente */
+  --sidebar-border: #334155;                   /* Slate-700 - consistente */
+  --sidebar-ring: #3b82f6;                     /* Blue-500 - consistente */
+}
+
+/* ========================================
+   CONFIGURACIÓN BASE DEL BODY
+   ======================================== */
+
+/* Configuración global para transiciones suaves */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Configuración base del body */
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   MEJORAS DE ACCESIBILIDAD
+   ======================================== */
+
+/* Mejor contraste para elementos de foco */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Mejores estados hover para botones */
+button:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   SCROLLBAR PERSONALIZADO SUTIL
+   ======================================== */
+
+/* Scrollbar que se adapta al tema */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* ========================================
+   UTILIDADES ADICIONALES
+   ======================================== */
+
+/* Clase utilitaria para texto seleccionable con buen contraste */
+.select-text::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary-foreground));
+}
+
+/* Clase para mejorar la legibilidad de texto largo */
+.prose {
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+/* Separador visual sutil */
+.divider {
+  height: 1px;
+  background: hsl(var(--border));
+  margin: 1rem 0;
+}
+
+/* ========================================
+   ANIMACIONES BÁSICAS ÚTILES
+   ======================================== */
+
+/* Animación fade-in simple */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Animación slide-up básica */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
